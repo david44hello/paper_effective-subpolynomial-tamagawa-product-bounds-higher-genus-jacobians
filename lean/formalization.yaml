@@ -143,9 +143,16 @@ review:
   reviewers:
   - Google Gemini
   notes: >-
-    Pre-freeze statement audit completed with zero defects on lean/RegistryChallenge.lean;
-    pending independent cold verification receipts (cold build, PrintAxioms, SupportingAxioms,
-    and sandboxed lake comparator).
+    Independent statement audit against frozen v1.09 manuscript and independent cold verification
+    on Lean 4.35.0 / Mathlib v4.35.0 passed with zero defects, zero errors, and zero warnings:
+    cold scripts/check.sh (3921 jobs, 10 zero-sorry proof modules; RegistryChallenge 3662 jobs
+    with 3 deliberate statement-side sorrys), PrintAxioms.lean (3/3) + SupportingAxioms.lean (6/6)
+    + full public-declaration axiom probe (10/10) strictly [propext, Classical.choice, Quot.sound],
+    leanchecker .olean replay (8/8 leaf modules accepted), and sandboxed bwrap lake comparator
+    (4/4 PASS across 7/7 kernels: standard, external standalone nanoda 0.4.32, --paranoid with
+    Lean paranoid + lean4lean 49929 decls + nanoda + con-leche --verified 49932 decls + con-ron
+    --verified 49932 decls + Lean default, and negative-control rejection exit 1 on mutated
+    Tamagawa.series_tree_count).
 alignment:
   namespace: Tamagawa
   statements:

@@ -55,5 +55,24 @@ axioms (`propext`, `Classical.choice`, `Quot.sound`):
 ## 4. Verification
 
 See `scripts/check.sh`, `PrintAxioms.lean`, `SupportingAxioms.lean`, `CLAIM_MAP.tsv`, and
-`AUDIT_NOTES.md`. Pending independent cold verification receipts (`scripts/check.sh`,
-`PrintAxioms.lean`, `SupportingAxioms.lean`, and sandboxed `bwrap` `lake comparator --paranoid`).
+`AUDIT_NOTES.md`. Independently verified from a clean cold checkout on Lean `4.35.0` / Mathlib
+`v4.35.0` with zero code defects, zero errors, and zero warnings:
+
+- **Cold `bash scripts/check.sh`:** `Build completed successfully (3921 jobs)`, `0` errors and `0`
+  warnings across all `10` zero-sorry proof modules (`RegistryChallenge` `3662` jobs with the exact
+  `3` deliberate statement-side `sorry` placeholders).
+- **Kernel axiom audits:** `PrintAxioms.lean` (`3/3` Comparator targets), `SupportingAxioms.lean`
+  (`6/6` supporting declarations), and an independent all-declarations axiom probe (`10/10` public
+  results including `Tamagawa.place_labels`, `Tamagawa.split_component_group`, and isolated
+  `Tamagawa.Companion.product_from_bmy`) all report strictly standard axioms
+  (`[propext, Classical.choice, Quot.sound]`, zero unpermitted axioms).
+- **Independent `leanchecker` `.olean` replay:** `8/8` leaf modules accepted.
+- **Sandboxed `bwrap` `lake comparator` suite (`4/4` PASS, `7/7` kernels, all `3` targets):**
+  - Standard (`3,853` jobs): `Your solution is okay!` (Lean default kernel).
+  - External standalone `nanoda 0.4.32`: `Your solution is okay!`.
+  - Paranoid (`--paranoid`): `Your solution is okay!` across all `6/6` bundled kernels (`Lean
+    paranoid`, `lean4lean` `49,929` declarations, `nanoda`, `con-leche --verified` `49,932`
+    declarations, `con-ron --verified` `49,932` declarations, and `Lean default`).
+  - Negative control (mutating `2^(3*g-3)` to `2^(3*g-2)` in `Tamagawa.series_tree_count` inside
+    `RegistryChallenge.lean`): rejected cleanly (`exit 1`, statement mismatch on
+    `Tamagawa.series_tree_count`).
