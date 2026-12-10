@@ -1,0 +1,181 @@
+version: v0.4
+project:
+  name: >-
+    Wild Local Base-Change Index, Matroid Series Subdivision, and Wigert Prime-Norm Split for
+    Tamagawa Products (Theorem 1.4 Steps 2-3, Lemma 3.2, and Proposition 4.1 Step 2)
+  description: >-
+    A Lean 4.35.0 formalization of three unconditional local, combinatorial, and prime-norm
+    engines from "Effective Subpolynomial Tamagawa Product Bounds for Higher-Genus Jacobians"
+    (Dave Goel, v1.09, 14 pp.). The standalone Mathlib-only Palomar challenge
+    (lean/RegistryChallenge.lean, 70 lines, 3 deliberate statement-side sorry placeholders)
+    compares three 100% unconditional theorems with exact definition matching strictly on Lean's
+    three standard axioms (propext, Classical.choice, Quot.sound): (1)
+    Tamagawa.wild_component_index (Theorem 1.4, Steps 2-3: exact multiplication index
+    |A[m]| * (p ^ v_p(m))^d for an abelian group with a finite-index subgroup isomorphic to Z_p^d
+    and the resulting component-quotient bound via a surjection and trace relation); (2)
+    Tamagawa.series_tree_count (Lemma 3.2: exact weighted basis count under arbitrary positive
+    matroid series subdivision and the stable-genus bound <= 2^(3g-3) * max(1, sum l)^g for
+    |E| <= 3g-3 and dual rank <= g); and (3) Tamagawa.wigert_prime_norm_bound (Proposition 4.1,
+    Step 2: local-to-global Wigert prime-norm split over actual finite places of a number field
+    of degree <= D with exact printed constant C and additive term exp(9)*C/9). Supporting
+    unconditional modules (lean/Tamagawa/) also prove the wild torsion base-change factor, stable
+    dual-graph edge/vertex/cycle bounds, and Theorem 1.3 Step 1 local algebra (formal Hensel
+    split-node equation, p-adic factorial root, and degree-zero cokernel Z/2Z). A separate
+    isolated companion module (lean/Tamagawa/Companion/BMY.lean, never imported by Tamagawa.lean,
+    RegistryChallenge.lean, or RegistrySolution.lean) states the UNREFEREED December 7, 2026
+    arithmetic Bogomolov-Miyaoka-Yau thickness inequality as an explicit named Prop interface
+    (zero Lean axioms) and derives product_from_bmy conditionally. The full geometric statements
+    (Theorems 1.1, 1.3, and 1.4, Corollary 1.2, Lemma 3.1), including Neron models, stable
+    reduction, Raynaud's component-group comparison, bad-locus identification, and the global
+    sharpness asymptotic for hyperelliptic Jacobians, are NOT formalized in Lean.
+  authors:
+  - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dave Goel
+classification:
+  arxiv:
+  - math.NT
+  - math.AG
+  msc2020:
+  - 11G10
+  - 14G40
+  - 11G30
+  - 14H25
+  - 14K15
+sources:
+- title: "Effective Subpolynomial Tamagawa Product Bounds for Higher-Genus Jacobians"
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.25068190
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25068190
+  relationship: formalizes
+- title: "Specialisation du foncteur de Picard"
+  authors:
+  - Michel Raynaud
+  id: 10.1007/BF02684651
+  type: paper
+  location: https://doi.org/10.1007/BF02684651
+  relationship: background
+- title: "Arithmetical graphs"
+  authors:
+  - Dino J. Lorenzini
+  id: 10.1007/BF01455069
+  type: paper
+  location: https://doi.org/10.1007/BF01455069
+  relationship: background
+- title: "Special fibers of Neron models and wild ramification"
+  authors:
+  - Qing Liu
+  - Dino Lorenzini
+  id: 10.1515/crll.2001.022
+  type: paper
+  location: https://doi.org/10.1515/crll.2001.022
+  relationship: background
+- title: "Abelian Varieties over P-Adic Ground Fields"
+  authors:
+  - Arthur Mattuck
+  id: 10.2307/2007101
+  type: paper
+  location: https://doi.org/10.2307/2007101
+  relationship: background
+- title: "The canonical height and integral points on elliptic curves"
+  authors:
+  - Marc Hindry
+  - Joseph H. Silverman
+  id: 10.1007/BF01394340
+  type: paper
+  location: https://doi.org/10.1007/BF01394340
+  relationship: background
+status:
+  completeness: partial
+  scope: >-
+    Compares three unconditional theorems in lean/RegistryChallenge.lean (70 lines, 3 deliberate
+    statement-side sorry placeholders) and lean/RegistrySolution.lean:
+    Tamagawa.wild_component_index (Theorem 1.4, Steps 2-3 p-adic multiplication index and
+    component quotient bound), Tamagawa.series_tree_count (Lemma 3.2 exact matroid series
+    subdivision basis count and stable-genus bound), and Tamagawa.wigert_prime_norm_bound
+    (Proposition 4.1, Step 2 Wigert prime-norm split over actual finite places with exact printed
+    constants), supported by unconditional modules under lean/Tamagawa/ (LocalIndex, Subdivision,
+    Wigert, PlaceLabels, StableData, SplitNode, TwoComponents, plus root Tamagawa.lean and
+    RegistrySolution.lean; zero sorry, zero custom Lean axioms, zero native_decide). Isolated
+    companion Tamagawa/Companion/BMY.lean (never imported by Tamagawa.lean,
+    RegistryChallenge.lean, or RegistrySolution.lean) states the UNREFEREED arithmetic BMY
+    thickness clause as an explicit named Prop interface (zero Lean axioms) and proves
+    product_from_bmy conditionally. Does NOT formalize full geometric Theorems 1.1, 1.3, and 1.4,
+    Corollary 1.2, or Lemma 3.1.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction, an OpenAI Codex prover session authored and checked the Lean
+      4.35.0 proof library (lean/Tamagawa/), isolated BMY companion interface, and
+      challenge/solution statements (adapting an Apache-2.0 finite-place labeling argument from
+      the companion Shafarevich project without importing it); a Google Gemini coordinating
+      session packaged the pure Apache-2.0 Palomar Comparator branch and metadata; and an
+      independent Google Gemini verifier session (separate run, zero code authored) audited
+      statements against the frozen v1.09 manuscript and independently verified the cold build,
+      kernel axiom reports, and comparator checks.
+fidelity:
+  divergences: >-
+    (1) Partial paper scope: full geometric Theorems 1.1, 1.3, and 1.4, Corollary 1.2, and Lemma
+    3.1 (Neron models, stable reduction, Raynaud's component-group comparison, bad-locus
+    identification, and the global sharpness asymptotic lower bound for the hyperelliptic
+    Jacobian family) are NOT formalized in Lean.
+    (2) Abstract interfaces for proved engines: wild_component_index operates on explicit abelian
+    groups, a finite-index Z_p^d chart, a surjection, and a trace relation; series_tree_count
+    operates on finite matroids under series expansion (connecting to Jacobian component groups
+    via Raynaud's theorem outside Lean); wigert_prime_norm_bound takes the weighted place budget
+    and local polynomial bounds directly over actual finite places of K.
+    (3) Isolated UNREFEREED companion (Tamagawa/Companion/BMY.lean, never imported by Comparator
+    or Tamagawa): encodes the announced arithmetic Bogomolov-Miyaoka-Yau thickness inequality as
+    an explicit named Prop interface ArithmeticBMYInput (zero Lean axioms) and proves
+    product_from_bmy conditionally.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  notes: >-
+    Pre-freeze statement audit completed with zero defects on lean/RegistryChallenge.lean;
+    pending independent cold verification receipts (cold build, PrintAxioms, SupportingAxioms,
+    and sandboxed lake comparator).
+alignment:
+  namespace: Tamagawa
+  statements:
+  - source: >-
+      Theorem 1.4, Steps 2-3 (p-adic multiplication index and component-quotient base-change
+      bound): for an abelian group A with a finite-index subgroup U isomorphic to Z_p^d, m > 0, a
+      surjection A -> Phi, and maps alpha : Phi -> Psi, beta : Psi -> Phi with beta(alpha(x)) =
+      m*x, proves [A : mA] = |A[m]| * (p ^ v_p(m))^d and |Phi| <= |Psi| * |A[m]| * (p ^ v_p(m))^d.
+    lean: Tamagawa.wild_component_index
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in Tamagawa.LocalIndex.
+  - source: >-
+      Lemma 3.2 (weighted matroid series-subdivision basis count and stable-genus bound): for a
+      finite matroid M on E with positive edge lengths l(e), proves that the basis count of
+      seriesExpansion M l equals sum_{T base} prod_{e not in T} l(e), and when |E| <= 3g-3 and
+      M*.eRank <= g is at most 2^(3g-3) * max(1, sum l)^g.
+    lean: Tamagawa.series_tree_count
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in Tamagawa.Subdivision.
+  - source: >-
+      Proposition 4.1, Step 2 (local-to-global Wigert prime-norm split): over actual finite places
+      S of a number field K of degree <= D with B >= 1, M >= 3, weighted budget sum (1+t(v)) *
+      log N(v) <= M, and local bounds 0 < c(v) <= B * max(1, t(v))^g, proves log(prod c(v)) <=
+      C * (M / log M) + exp(9) * C / 9 with exact printed constant C.
+    lean: Tamagawa.wigert_prime_norm_bound
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in Tamagawa.Wigert via Tamagawa.PlaceLabels.

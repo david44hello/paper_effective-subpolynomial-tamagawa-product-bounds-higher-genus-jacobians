@@ -1,21 +1,63 @@
-# Effective Subpolynomial Tamagawa Product Bounds for Higher-Genus Jacobians
+# Local Indices, Series Subdivision, and Prime-Norm Split for Tamagawa Products — Lean 4 Formalization
 
-**Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** 1.09 (First version: December 9, 2026; This version: December 10, 2026)  
-**Zenodo DOI (v1.09):** [10.5281/zenodo.25068191](https://doi.org/10.5281/zenodo.25068191) ([all versions: 10.5281/zenodo.25068190](https://doi.org/10.5281/zenodo.25068190))  
-**Hexagon:** [hexagon:2612.01126](https://hexagonmath.org/2612.01126)  
-**Companion Papers:** Abelian varieties ([Zenodo](https://doi.org/10.5281/zenodo.25061405), [Hexagon](https://hexagonmath.org/2612.01092)) · K3, Enriques, hyperkähler, and two-quadric varieties ([Zenodo](https://doi.org/10.5281/zenodo.25066933), [Hexagon](https://hexagonmath.org/2612.01120))
+**Author:** Dave Goel  
+**Paper version:** v1.09 (December 10, 2026)  
+**Paper:** *Effective Subpolynomial Tamagawa Product Bounds for Higher-Genus Jacobians* (14 pp.)  
+**Paper DOI:** https://doi.org/10.5281/zenodo.25068190 (v1.09: https://doi.org/10.5281/zenodo.25068191)  
+**Hexagon:** https://hexagonmath.org/2612.01126
 
-## Abstract
+## Scope of the Lean 4 Formalization
 
-Building on the 2026 effective arithmetic Bogomolov–Miyaoka–Yau inequality of Alpöge and an anonymous collaborator, we prove an effective Wigert-order bound for the global Tamagawa product of the Jacobian of any smooth projective curve of genus at least two over any number field of bounded degree, uniformly across all bad primes including arbitrary wild reduction. Specifically, the logarithm of the Tamagawa product is bounded by the logarithm of the product of the field discriminant and bad-reduction radical divided by its iterated logarithm, with an explicit leading constant independent of the Bogomolov–Miyaoka–Yau additive constant, yielding the subpolynomial ε-bound immediately. Independently of the 2026 inequality, we prove via explicit hyperelliptic curves that this growth rate is sharp up to the multiplicative constant for every genus at least two and every number field, even relative to the Jacobian conductor radical, and establish both local mechanisms: a uniform wild base-change bound for arbitrary abelian varieties over p-adic fields and a Kirchhoff matrix-tree bound.
+This branch carries the pure Apache-2.0 Lean 4.35.0 formalization of three unconditional local,
+combinatorial, and analytic-arithmetic engines from *Effective Subpolynomial Tamagawa Product Bounds
+for Higher-Genus Jacobians* (`v1.09`):
 
-## Contents
+- **Three standalone unconditional Palomar Comparator targets (`lean/RegistryChallenge.lean`, 70
+  lines, pure Mathlib, zero external hypotheses, `"definition_names": []`, 3 deliberate
+  statement-side `sorry` placeholders):**
+  1. **`Tamagawa.wild_component_index`** (**Theorem 1.4, Steps 2–3**): exact `p`-adic multiplication
+     index `[A : mA] = |A[m]| * (p ^ v_p(m))^d` for an abelian group `A` with a finite-index
+     subgroup isomorphic to `ℤ_p^d`, and the resulting component-quotient bound
+     `|Φ| ≤ |Ψ| * |A[m]| * (p ^ v_p(m))^d` from a surjection `A →+ Φ` and trace relation
+     `β ∘ α = m • id`.
+  2. **`Tamagawa.series_tree_count`** (**Lemma 3.2, subdivision and cardinal estimates**): exact
+     matroid basis count `∑_{T base} ∏_{e ∉ T} l(e)` under arbitrary positive series subdivision
+     `seriesExpansion M l`, and the stable-genus upper bound `≤ 2^(3g-3) * max(1, ∑ l)^g` when
+     `|E| ≤ 3g - 3` and `M✶.eRank ≤ g`.
+  3. **`Tamagawa.wigert_prime_norm_bound`** (**Proposition 4.1, Step 2**): local-to-global
+     prime-norm split over actual finite places of a number field `K` of degree `≤ D`, deriving the
+     exact printed bound `log (∏_{v ∈ S} c(v)) ≤ C * (M / log M) + (exp 9 / 9) * C` with exact
+     constant `C = (2 + D/9) * log B + 2g + g*D*(1 + log(1/log 2)/9)`.
+- **Supporting unconditional modules (`lean/Tamagawa/`):** prove `wild_base_change_factor`
+  (**Theorem 1.4**, final factor), `stable_edge_counts` (**Lemma 3.2**, stability edge/vertex/cycle
+  count), and `split_node_equation`, `hyperelliptic_unit_root`, `split_component_group`
+  (**Theorem 1.3**, Step 1 formal Hensel lift, `p`-adic factorial square root, and degree-zero
+  cokernel `≃+ ℤ/2ℤ`).
+- **Isolated `UNREFEREED` companion (`lean/Tamagawa/Companion/BMY.lean`, NEVER imported by
+  `Tamagawa.lean`, `RegistryChallenge.lean`, or `RegistrySolution.lean`):** states the announced
+  arithmetic Bogomolov–Miyaoka–Yau thickness inequality as an explicit named `Prop` interface
+  (`ArithmeticBMYInput`, zero Lean axioms) and proves `product_from_bmy` conditionally.
 
-- `Goel_Effective_Subpolynomial_Tamagawa_Product_Bounds_Higher_Genus_Jacobians_v1.09.pdf` — Complete manuscript (14 pages, 2 figures, 1 table; Sections 1–5).
-- `Goel_Effective_Subpolynomial_Tamagawa_Product_Bounds_Higher_Genus_Jacobians_v1.09.tex` — Self-contained LaTeX source.
-- `figures/fig1_cc_before_after.pdf`, `figures/fig2_cc_wild_matrix_tree.pdf` — Vector figures included by the LaTeX source.
+All proof modules (`Tamagawa.lean`, `Tamagawa/*`, `RegistrySolution.lean`) build with **zero
+`sorry`, zero custom Lean axioms, and zero `native_decide`**, depending strictly on Lean's three
+standard axioms (`propext`, `Classical.choice`, `Quot.sound`). `lean/RegistryChallenge.lean` is
+statement-side Comparator scaffolding containing three deliberate `sorry` placeholders.
 
-## Rights
+**Not formalized in Lean:** Full geometric statements (**Theorems 1.1, 1.3, and 1.4**, **Corollary
+1.2**, **Lemma 3.1**), including Néron models, stable reduction, Raynaud's component-group
+comparison, bad-locus identification, and the global sharpness lower bound for the hyperelliptic
+Jacobian family.
 
-Copyright (C) Dave Goel 2026. All rights reserved.
+## What is in this repository
+
+- `lean/` — Lean 4.35.0 library (`Tamagawa/`), isolated conditional companion (`Tamagawa/Companion/`),
+  standalone Palomar challenge and solution (`RegistryChallenge.lean`, `RegistrySolution.lean`),
+  `comparator.json`, `formalization.yaml`, `PrintAxioms.lean`, `SupportingAxioms.lean`, claim map
+  (`CLAIM_MAP.tsv`), proof notes (`AUDIT_NOTES.md`, `WHAT_TO_READ.md`), and verification script
+  (`scripts/check.sh`).
+- `.github/workflows/palomar-preflight.yml` — Palomar mechanical preflight workflow.
+- `LICENSE`, `NOTICE` — Apache License, Version 2.0.
+
+## License
+
+Copyright (C) Dave Goel 2026--now. Licensed under the Apache License, Version 2.0. See `LICENSE` and `NOTICE`.
