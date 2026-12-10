@@ -2,6 +2,9 @@
 
 **Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
 **Version:** 1.09 (First version: December 9, 2026; This version: December 10, 2026)  
+**Zenodo DOI (v1.09):** [10.5281/zenodo.25068191](https://doi.org/10.5281/zenodo.25068191) ([all versions: 10.5281/zenodo.25068190](https://doi.org/10.5281/zenodo.25068190))  
+**Hexagon:** [hexagon:2612.01126](https://hexagonmath.org/2612.01126)  
+**Companion Papers:** Abelian varieties ([Zenodo](https://doi.org/10.5281/zenodo.25061405), [Hexagon](https://hexagonmath.org/2612.01092)) · K3, Enriques, hyperkähler, and two-quadric varieties ([Zenodo](https://doi.org/10.5281/zenodo.25066933), [Hexagon](https://hexagonmath.org/2612.01120))
 
 ## Abstract
 
