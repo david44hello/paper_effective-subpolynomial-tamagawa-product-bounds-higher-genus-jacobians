@@ -8,6 +8,8 @@ public import Tamagawa.Companion.BMY
 
 /-! # Kernel dependency report for supporting and isolated companion declarations -/
 
+#print axioms Tamagawa.wild_component_index
+#print axioms Tamagawa.series_tree_count
 #print axioms Tamagawa.wild_base_change_factor
 #print axioms Tamagawa.stable_edge_counts
 #print axioms Tamagawa.split_node_equation

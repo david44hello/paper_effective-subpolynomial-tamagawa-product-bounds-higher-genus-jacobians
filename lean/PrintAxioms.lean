@@ -5,13 +5,7 @@ module
 
 public import RegistrySolution
 
-/-! # Kernel dependency report for all 3 compared Palomar declarations -/
-
-#check @Tamagawa.wild_component_index
-#print axioms Tamagawa.wild_component_index
-
-#check @Tamagawa.series_tree_count
-#print axioms Tamagawa.series_tree_count
+/-! # Kernel dependencies of the single compared theorem -/
 
 #check @Tamagawa.wigert_prime_norm_bound
 #print axioms Tamagawa.wigert_prime_norm_bound

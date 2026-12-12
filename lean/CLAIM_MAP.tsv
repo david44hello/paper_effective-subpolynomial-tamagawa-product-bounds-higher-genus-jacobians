@@ -1,7 +1,7 @@
 Paper scope	Lean declaration	Coverage
-Theorem 1.4, Steps 2–3	Tamagawa.wild_component_index	Compared. Exact p-adic multiplication index and component quotient cardinal inequality from the explicit lattice, quotient and trace maps.
-Lemma 3.2, subdivision and cardinal estimates	Tamagawa.series_tree_count	Compared. Matroid series expansion, weighted basis sum and stable-genus bound. The interpretation as the Jacobian component group uses additional geometry.
-Proposition 4.1, Step 2	Tamagawa.wigert_prime_norm_bound	Compared. Actual number-field places, weighted budget, local numerical factors and the full printed prime-split constant.
+Proposition 4.1, Step 2	Tamagawa.wigert_prime_norm_bound	Compared. Actual number-field places, weighted budget, local numerical factors and the explicit coefficient and additive term. The geometric hypotheses are supplied by the paper.
+Theorem 1.4, Steps 2–3	Tamagawa.wild_component_index	Supporting. Exact p-adic multiplication index and component quotient cardinal inequality from the explicit lattice, quotient and trace maps.
+Lemma 3.2, subdivision and cardinal estimates	Tamagawa.series_tree_count	Supporting. Matroid series expansion, weighted basis sum and stable-genus bound. The interpretation as the Jacobian component group uses additional geometry.
 Theorem 1.4, final factor	Tamagawa.wild_base_change_factor	Supporting. A torsion embedding into (Z/mZ)^(2g) gives the factor m^(2g) times the (g d)-th power of the p-part.
 Lemma 3.2, stability count	Tamagawa.stable_edge_counts	Supporting. The endpoint and vertex-genus sums yield at most 2g−2 vertices and 3g−3 edges and cycle rank at most g.
 Theorem 1.3, Step 1	Tamagawa.split_node_equation; Tamagawa.hyperelliptic_unit_root; Tamagawa.split_component_group	Supporting. A formal unit square root yields the split local equation; the explicit hyperelliptic factor has the factorial-root specialization over p-adic integers. The degree-zero cokernel of the printed intersection matrix is Z/2Z. The resolution, the geometric identification of the rational component number and global asymptotic lower bound remain open.

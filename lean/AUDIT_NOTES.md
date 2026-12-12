@@ -1,5 +1,7 @@
 # How the proofs correspond to the paper
 
+Only the numerical prime-norm estimate from Proposition 4.1, Step 2 is compared. The other calculations are library material. The conditional companion is separate.
+
 ## Local base change
 
 LocalIndex.lean computes the p-adic lattice quotient coordinatewise by reduction modulo the p-part of m. For a finite-index subgroup U, the image of mU in A can be counted along two subgroup chains. Cancelling the common index gives the exact formula for the index of mA in A, using that multiplication is injective on U. The finite quotient’s m-torsion has the same cardinality as its quotient modulo m. The surjection from A bounds that cardinality, and the trace relation kills the kernel of the component map. The theorem works with explicit additive groups and maps. Constructing them from Néron models and proving the finite-index p-adic chart for abelian varieties belong to the geometric argument.

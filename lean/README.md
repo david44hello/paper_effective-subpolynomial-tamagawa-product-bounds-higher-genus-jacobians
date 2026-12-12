@@ -1,13 +1,38 @@
-# Local indices, tree counts and the Wigert bound for Tamagawa products
+# An explicit Wigert-type product bound over finite places of a number field
 
-This Lean library formalizes three unconditional results used in *Effective Subpolynomial Tamagawa Product Bounds for Higher-Genus Jacobians*.
+**Author** Dave Goel
 
-- **Theorem 1.4, group-index calculation.** Let A be an abelian group with a finite-index subgroup isomorphic to d copies of the p-adic integers. Multiplication by a positive integer m has index |A[m]| times the d-th power of the p-part of m. If a finite quotient of A maps to another finite group and the return map has composite multiplication by m, the source quotient’s order is bounded by that index times the target order.
-- **Lemma 3.2, subdivision count.** For a finite matroid, replacing each element by a series class of positive length gives exactly the sum, over its bases, of the products of the lengths of all omitted elements. With at most 3g−3 elements and dual rank at most g, the count is bounded by 2^(3g−3) times the g-th power of the total length, with the total replaced by 1 when necessary. This is the combinatorial formula for the stable dual graph in the paper.
-- **Proposition 4.1, prime-norm split.** On any finite set of finite places of a number field, the local polynomial bounds and the weighted thickness budget imply the printed global bound with its explicit C₀ and additive exp(9) C₀ / 9. The proof derives the count of small places from the field degree.
+The one compared theorem, [`Tamagawa.wigert_prime_norm_bound`](Tamagawa/Wigert.lean), covers the numerical part of [Proposition 4.1, Step 2](https://doi.org/10.5281/zenodo.25068191).
 
-The arithmetic BMY input is an isolated UNREFEREED proposition. It enters the passage from a bound involving both the radical and thickness to one involving the radical and field discriminant. None of the three compared declarations uses that input. The geometric construction of the stable model and Néron maps, the identification of the geometric component group with a graph Jacobian, and the full family sharpness theorem require additional formalization.
+Let `K` be a number field of degree at most `D` over the rationals. Take any finite set `S` of finite places, including the empty set. Write `N(v)` for the absolute norm of the prime ideal at `v`. All logarithms are natural.
 
-Run `scripts/check.sh` with the pinned Lean and Mathlib v4.35.0 to build the library and audit the named declarations (`PrintAxioms.lean` and `SupportingAxioms.lean`). The standalone challenge (`RegistryChallenge.lean`, 70 lines) has three deliberate statement-side `sorry` placeholders; all proof modules (`Tamagawa.lean`, `Tamagawa/*`, `RegistrySolution.lean`) have zero `sorry` and zero custom axioms. The standard sandbox comparison is `lake comparator --config=comparator.json`. See [WHAT_TO_READ.md](WHAT_TO_READ.md), [CLAIM_MAP.tsv](CLAIM_MAP.tsv), and [AUDIT_NOTES.md](AUDIT_NOTES.md) for coverage and proof details.
+Let `g` and `D` be nonnegative integers and let `B ≥ 1` and `M ≥ 3` be real numbers. The functions `t` and `c` take nonnegative integer values. In particular, `t(v)` can be zero. Assume
 
-Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+```text
+∑ over v in S of (1 + t(v)) log N(v) ≤ M
+0 < c(v) ≤ B max(1, t(v))^g for every v in S.
+```
+
+Then
+
+```text
+C = (2 + D/9) log B + 2g + gD (1 + log(1/log 2)/9)
+log (∏ over v in S of c(v)) ≤ C (M/log M) + exp(9) C/9.
+```
+
+The paper derives the two numerical hypotheses for Jacobians. The full geometric proposition, the global Tamagawa bound and the sharpness construction remain outside the formalization. The local index and matroid subdivision theorems remain supporting library results. A separate companion uses an unrefereed arithmetic Bogomolov–Miyaoka–Yau input. The compared proof is independent of that input.
+
+## How to verify
+
+With the pinned Lean and Mathlib v4.35.0 and a Linux environment supporting the Comparator sandbox, run these commands from the `lean` directory.
+
+```sh
+bash scripts/check.sh
+lake comparator --config=comparator.json
+```
+
+The first command checks the statement hashes, builds the project and inspects kernel dependencies. [PrintAxioms.lean](PrintAxioms.lean) checks the single compared theorem. [SupportingAxioms.lean](SupportingAxioms.lean) checks eight other declarations, including the conditional companion. The check fails if a requested report is missing or uses an axiom outside Lean's standard three.
+
+The second command compares [RegistryChallenge.lean](RegistryChallenge.lean) with [RegistrySolution.lean](RegistrySolution.lean). Expect one intentional `sorry` warning in the challenge. The solution and proof library contain no `sorry`, custom axioms or `native_decide`. See the [proof guide](WHAT_TO_READ.md), [claim map](CLAIM_MAP.tsv) and [proof notes](AUDIT_NOTES.md).
+
+Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0. See [LICENSE](LICENSE).
