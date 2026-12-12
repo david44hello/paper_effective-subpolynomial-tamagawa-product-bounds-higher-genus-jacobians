@@ -93,11 +93,12 @@ automation:
   methods:
   - method: agent
     tool_setup: >-
-      Under the author's direction OpenAI Codex wrote the Lean proofs and adapted
-      finite-place labels from the Shafarevich project. Google Gemini integrated the
-      original library and metadata. OpenAI Codex prepared the single-estimate
-      comparison. Separate Google Gemini sessions checked the original statements,
-      proofs and comparison independently of the authoring sessions.
+      Under the author's direction, OpenAI Codex wrote the Lean proofs, adapted
+      finite-place labels from the Shafarevich project and prepared the single-estimate
+      comparison. Google Gemini integrated the original library and metadata.
+      Separate Google Gemini sessions checked the original package. A separate
+      OpenAI Codex session checked the new comparison and its statement independently
+      of the authoring sessions.
 fidelity:
   divergences: >-
     In v1.09 the constant and equation (14) appear on page 9. The comparison covers
@@ -112,11 +113,13 @@ fidelity:
 review:
   status: agent-reviewed
   reviewers:
-  - Google Gemini
+  - OpenAI Codex
   notes: >-
-    An independent session checked the unchanged estimate against v1.09 and verified
-    the library build, kernel dependencies and comparison in the original multi-result
-    package. Those checks concerned the earlier selection.
+    A separate session checked the estimate against v1.09 and the library. The clean
+    build and nine axiom reports passed. Comparator accepted wigert_prime_norm_bound
+    in standard, external NanoDa 0.4.32 and paranoid modes. All seven library export
+    runs passed typechecking. Bundled and standalone NanoDa use one implementation.
+    Both reported an error while printing axioms. The separate axiom probes succeeded.
 alignment:
   namespace: Tamagawa
   statements:
