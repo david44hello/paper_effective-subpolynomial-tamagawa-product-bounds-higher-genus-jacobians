@@ -115,11 +115,13 @@ review:
   reviewers:
   - OpenAI Codex
   notes: >-
-    A separate session checked the estimate against v1.09 and the library. The clean
-    build and nine axiom reports passed. Comparator accepted wigert_prime_norm_bound
-    in standard, external NanoDa 0.4.32 and paranoid modes. All seven library export
-    runs passed typechecking. Bundled and standalone NanoDa use one implementation.
-    Both reported an error while printing axioms. The separate axiom probes succeeded.
+    A separate session checked the estimate against v1.09 and the library.
+    The clean build and nine axiom probes passed. Comparator accepted the estimate
+    in standard, external NanoDa 0.4.32 and paranoid modes. All seven export checker
+    runs passed typechecking with Lean 4.35.0 (default and paranoid), lean4lean
+    (import), con-leche and con-ron (verified), bundled NanoDa and standalone
+    NanoDa 0.4.32. Both NanoDa runs used one implementation and reported an error
+    printing axioms.
 alignment:
   namespace: Tamagawa
   statements:

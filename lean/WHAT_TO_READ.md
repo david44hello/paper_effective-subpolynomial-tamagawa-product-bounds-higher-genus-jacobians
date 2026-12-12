@@ -34,7 +34,13 @@ In the application, the paper obtains a weighted sum at most `M − 3`. The nume
 
 [RegistrySolution.lean](RegistrySolution.lean) imports the proof along with the local-index and series-subdivision modules. Only the prime-norm theorem appears in [comparator.json](comparator.json). The full [claim map](CLAIM_MAP.tsv) and [notes](AUDIT_NOTES.md) distinguish those supporting calculations from the geometric applications.
 
-[The separate companion](Tamagawa/Companion/BMY.lean) proves a conditional transfer under the explicit unrefereed arithmetic input `ArithmeticBMYInput` and additional local and transfer hypotheses. Neither comparison module imports the companion. The three standard axioms in a kernel report do not discharge an explicit hypothesis.
+[The separate companion](Tamagawa/Companion/BMY.lean) imports `Tamagawa.Wigert` and applies the prime-norm estimate to a conditional transfer. That transfer assumes the unrefereed arithmetic input `ArithmeticBMYInput` and additional local and transfer hypotheses. The dependency runs in one direction. The estimate uses none of those inputs, and neither comparison module imports the companion. The three standard axioms in a kernel report do not discharge an explicit hypothesis.
+
+## Verification results
+
+The clean Lean 4.35.0 build passed. All nine axiom reports listed only Lean's standard axioms. Comparator accepted `wigert_prime_norm_bound` in standard, external NanoDa 0.4.32 and paranoid modes.
+
+All seven library export checker runs passed typechecking. The runs used Lean 4.35.0 in default and paranoid modes, lean4lean in import mode, con-leche and con-ron in verified mode, bundled NanoDa and standalone NanoDa 0.4.32. The two NanoDa runs used one implementation. Both reported an error while printing axioms. The separate axiom probes succeeded.
 
 See [How to verify](README.md#how-to-verify) for the build, dependency reports and sandbox comparison.
 
